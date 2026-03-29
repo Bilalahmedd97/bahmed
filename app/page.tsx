@@ -1,65 +1,112 @@
-import Image from "next/image";
+import Link from 'next/link';
+import HeroSection from '@/components/HeroSection';
+import { events, stats } from '@/lib/data';
 
 export default function Home() {
+  const upcomingEvents = events.filter((e) => !e.isPast).slice(0, 3);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      {/* 1. Hero */}
+      <HeroSection />
+
+      {/* 2. Intro blurb */}
+      <section className="py-16 px-6 bg-white">
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-3xl font-bold text-foreground mb-5">
+            What is Beta Alpha Psi?
+          </h2>
+          <p className="text-lg leading-relaxed text-gray-600">
+            Beta Alpha Psi is an international honorary accounting, finance, and information
+            systems fraternity. Our Swinburne University chapter connects high-achieving
+            students with professional opportunities, networking events, and industry
+            mentorship. We bridge the gap between academic excellence and real-world
+            career success, partnering with leading firms across Australia to give our
+            members a competitive edge.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* 3. Upcoming events preview */}
+      <section className="py-16 px-6 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-3xl font-bold text-foreground">Upcoming Events</h2>
+            <Link
+              href="/events"
+              className="text-sm font-medium text-primary hover:underline"
+            >
+              View all events &rarr;
+            </Link>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {upcomingEvents.map((event) => (
+              <div
+                key={event.id}
+                className="bg-white rounded-lg border border-gray-200 shadow-sm flex flex-col overflow-hidden"
+              >
+                {/* Crimson top accent bar */}
+                <div className="h-1.5 bg-primary" />
+
+                <div className="flex flex-col flex-1 p-5">
+                  <p className="text-xs font-semibold text-primary uppercase tracking-wide mb-1">
+                    {new Date(event.date).toLocaleDateString('en-AU', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                    })}
+                  </p>
+                  <h3 className="text-base font-bold text-foreground mb-2 leading-snug">
+                    {event.title}
+                  </h3>
+                  <p className="text-sm text-gray-600 leading-relaxed flex-1 line-clamp-3">
+                    {event.description}
+                  </p>
+                  {event.registrationLink && (
+                    <div className="mt-4">
+                      <a
+                        href={event.registrationLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block bg-primary text-white text-sm font-semibold px-4 py-2 rounded-md hover:bg-primary/90 transition-colors"
+                      >
+                        Register
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* 4. Stats strip */}
+      <section className="bg-primary py-14 px-6">
+        <div className="max-w-4xl mx-auto">
+          <dl className="grid grid-cols-1 sm:grid-cols-3 gap-10 text-center text-white">
+            <div>
+              <dt className="text-5xl font-extrabold mb-2">{stats.members}+</dt>
+              <dd className="text-base font-medium text-white/80 uppercase tracking-wide">
+                Members
+              </dd>
+            </div>
+            <div>
+              <dt className="text-5xl font-extrabold mb-2">{stats.yearsActive}</dt>
+              <dd className="text-base font-medium text-white/80 uppercase tracking-wide">
+                Years Active
+              </dd>
+            </div>
+            <div>
+              <dt className="text-5xl font-extrabold mb-2">{stats.partners}</dt>
+              <dd className="text-base font-medium text-white/80 uppercase tracking-wide">
+                Partners
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </>
   );
 }
