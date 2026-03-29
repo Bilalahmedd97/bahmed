@@ -1,15 +1,5 @@
 import Link from 'next/link';
-
-const quickLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/faq', label: 'FAQ' },
-  { href: '/team', label: 'Team' },
-  { href: '/partnerships', label: 'Partnerships' },
-  { href: '/professional-partners', label: 'Professional Partners' },
-  { href: '/events', label: 'Events' },
-  { href: '/contact', label: 'Contact Us' },
-];
+import { navLinks } from '@/lib/data';
 
 export default function Footer() {
   return (
@@ -31,7 +21,7 @@ export default function Footer() {
               Quick Links
             </h3>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
-              {quickLinks.map(({ href, label }) => (
+              {navLinks.map(({ href, label }) => (
                 <li key={href}>
                   <Link
                     href={href}
@@ -50,6 +40,7 @@ export default function Footer() {
               Connect With Us
             </h3>
             <div className="flex items-center gap-4">
+              {/* TODO: Verify actual social media URLs before deploying */}
               {/* LinkedIn */}
               <a
                 href="https://linkedin.com/company/bap-swinburne"
@@ -123,7 +114,7 @@ export default function Footer() {
         {/* Copyright */}
         <div className="mt-10 pt-6 border-t border-gray-700 text-center">
           <p className="text-sm text-gray-500">
-            &copy; 2024 Beta Alpha Psi &mdash; Swinburne University Chapter
+            &copy; {new Date().getFullYear()} Beta Alpha Psi &mdash; Swinburne University Chapter
           </p>
         </div>
       </div>

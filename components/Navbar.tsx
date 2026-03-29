@@ -3,17 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-
-const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/faq', label: 'FAQ' },
-  { href: '/team', label: 'Team' },
-  { href: '/partnerships', label: 'Partnerships' },
-  { href: '/professional-partners', label: 'Professional Partners' },
-  { href: '/events', label: 'Events' },
-  { href: '/contact', label: 'Contact Us' },
-];
+import { navLinks } from '@/lib/data';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -62,6 +52,7 @@ export default function Navbar() {
             type="button"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
             className="lg:hidden p-2 rounded-md text-gray-600 hover:text-primary hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary"
             onClick={() => setMenuOpen((prev) => !prev)}
           >
@@ -107,6 +98,7 @@ export default function Navbar() {
 
       {/* Drawer */}
       <aside
+        id="mobile-nav-drawer"
         className={[
           'fixed top-0 right-0 z-50 h-full w-72 bg-white shadow-xl flex flex-col lg:hidden',
           'transition-transform duration-300 ease-in-out',

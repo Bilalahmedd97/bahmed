@@ -36,6 +36,17 @@ export interface Stats {
   partners: number;
 }
 
+export const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/team', label: 'Team' },
+  { href: '/partnerships', label: 'Partnerships' },
+  { href: '/professional-partners', label: 'Professional Partners' },
+  { href: '/events', label: 'Events' },
+  { href: '/contact', label: 'Contact Us' },
+];
+
 export const events: Event[] = [
   {
     id: "evt-001",
@@ -101,6 +112,7 @@ export const events: Event[] = [
   },
 ];
 
+// TODO: Replace with actual image files in /public/images/
 export const teamMembers: TeamMember[] = [
   {
     id: "tm-001",
@@ -243,6 +255,12 @@ export const professionalPartners: Partner[] = [
   },
 ];
 
+export const stats: Stats = {
+  members: 120,
+  yearsActive: 8,
+  partners: partners.length + professionalPartners.length,
+};
+
 export const faqItems: FaqItem[] = [
   {
     id: "faq-001",
@@ -294,8 +312,3 @@ export const faqItems: FaqItem[] = [
   },
 ];
 
-export const stats: Stats = {
-  members: 120,
-  yearsActive: 8,
-  partners: 11,
-};

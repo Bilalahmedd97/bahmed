@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+/* Light-only design — dark mode not in scope for this project */
+
 :root {
   --background: #ffffff;
   --foreground: #1A1A1A;
@@ -17,4 +19,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
 }
