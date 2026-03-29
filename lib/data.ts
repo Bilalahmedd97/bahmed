@@ -51,7 +51,7 @@ export const events: Event[] = [
   {
     id: "evt-001",
     title: "Annual Networking Night 2025",
-    date: "2025-04-15",
+    date: "2026-05-15",
     description:
       "Join us for our flagship networking event connecting BAP members with leading accounting and finance professionals. Enjoy panel discussions, one-on-one networking rounds, and career insights from Big 4 and mid-tier firm representatives.",
     registrationLink: "https://forms.example.com/networking-night-2025",
@@ -61,7 +61,7 @@ export const events: Event[] = [
   {
     id: "evt-002",
     title: "Tax Law Workshop with Deloitte",
-    date: "2025-05-08",
+    date: "2026-06-20",
     description:
       "A hands-on workshop exploring recent changes to Australian tax legislation. Deloitte tax specialists will walk through case studies and practical scenarios relevant to students entering the profession.",
     registrationLink: "https://forms.example.com/tax-workshop-2025",
@@ -71,7 +71,7 @@ export const events: Event[] = [
   {
     id: "evt-003",
     title: "Careers in Audit Panel",
-    date: "2025-06-20",
+    date: "2026-07-10",
     description:
       "A panel of audit professionals from PwC, KPMG, and Grant Thornton share their career journeys, day-to-day responsibilities, and advice for students interested in audit and assurance services.",
     registrationLink: "https://forms.example.com/audit-panel-2025",

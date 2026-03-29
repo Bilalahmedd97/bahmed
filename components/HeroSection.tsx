@@ -3,8 +3,7 @@ import Link from 'next/link';
 export default function HeroSection() {
   return (
     <section
-      className="flex items-center justify-center bg-primary"
-      style={{ minHeight: '70vh' }}
+      className="flex items-center justify-center bg-primary min-h-[70vh]"
     >
       <div className="max-w-4xl mx-auto px-6 py-20 text-center text-white">
         <h1 className="text-5xl sm:text-6xl font-bold tracking-tight mb-3">
