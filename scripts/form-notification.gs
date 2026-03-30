@@ -45,7 +45,7 @@ function onFormSubmit(e) {
 
   // Helper to safely get a response by index
   function getResponse(index) {
-    if (responses[index]) {
+    if (index < responses.length && responses[index] != null) {
       return responses[index].getResponse() || '';
     }
     return '';
@@ -53,7 +53,7 @@ function onFormSubmit(e) {
 
   var givenName    = getResponse(0);
   var familyName   = getResponse(1);
-  var fullName     = givenName + ' ' + familyName;
+  var fullName     = (givenName + ' ' + familyName).trim();
   var swinEmail    = getResponse(3);
   var altEmail     = getResponse(4);
 
@@ -73,17 +73,27 @@ function sendApplicantAcknowledgment(givenName, swinEmail, altEmail) {
     'Beta Alpha Psi offers a wide range of valuable opportunities, including professional development, industry engagement, networking, and leadership experiences.\n\n' +
     'Your application has been received successfully and is currently under review. ' +
     'We will be in touch with you regarding the outcome in due course.\n\n' +
-    'If you have any questions in the meantime, please feel free to contact us at 103524192@student.swin.edu.au.\n\n' +
+    'If you have any questions in the meantime, please feel free to contact us at ' + PRESIDENT_EMAIL + '.\n\n' +
     'Kind regards,\n' +
     'Beta Alpha Psi Xi Sigma\n' +
     'Swinburne University of Technology';
 
+  if (!swinEmail && !altEmail) {
+    Logger.log('Applicant acknowledgment skipped: no email address available.');
+    return;
+  }
+
+  var to = swinEmail || altEmail;
   var options = {};
-  if (altEmail) {
+  if (swinEmail && altEmail) {
     options.cc = altEmail;
   }
 
-  MailApp.sendEmail(swinEmail, subject, body, options);
+  try {
+    MailApp.sendEmail(to, subject, body, options);
+  } catch (err) {
+    Logger.log('Failed to send email to applicant: ' + err.message);
+  }
 }
 
 function sendPresidentNotification(fullName) {
@@ -98,7 +108,11 @@ function sendPresidentNotification(fullName) {
     'Kind regards,\n' +
     'Beta Alpha Psi Xi Sigma';
 
-  MailApp.sendEmail(PRESIDENT_EMAIL, subject, body);
+  try {
+    MailApp.sendEmail(PRESIDENT_EMAIL, subject, body);
+  } catch (err) {
+    Logger.log('Failed to send email to president: ' + err.message);
+  }
 }
 
 function sendSupervisorNotification(fullName, supervisorFirstName, supervisorEmail) {
@@ -113,5 +127,9 @@ function sendSupervisorNotification(fullName, supervisorFirstName, supervisorEma
     'Kind regards,\n' +
     'Beta Alpha Psi Xi Sigma';
 
-  MailApp.sendEmail(supervisorEmail, subject, body);
+  try {
+    MailApp.sendEmail(supervisorEmail, subject, body);
+  } catch (err) {
+    Logger.log('Failed to send email to supervisor ' + supervisorFirstName + ': ' + err.message);
+  }
 }
