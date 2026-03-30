@@ -24,9 +24,9 @@ export default function EventsPage() {
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl font-bold text-foreground mb-8">Upcoming Events</h2>
           {upcomingEvents.length === 0 ? (
-            <p className="text-gray-500 text-lg">No upcoming events scheduled.</p>
+            <p className="text-gray-500 text-lg">No upcoming events at this time. Check back soon!</p>
           ) : (
-            <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
               {upcomingEvents.map((event) => (
                 <EventCard
                   key={event.id}
@@ -49,9 +49,9 @@ export default function EventsPage() {
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl font-bold text-foreground mb-8">Past Events</h2>
           {pastEvents.length === 0 ? (
-            <p className="text-gray-500 text-lg">No past events yet.</p>
+            <p className="text-gray-500 text-lg">No past events to show.</p>
           ) : (
-            <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
               {pastEvents.map((event) => (
                 <EventCard
                   key={event.id}
