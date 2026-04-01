@@ -75,6 +75,19 @@ export async function POST(request: Request) {
       return Response.json({ error: 'messages array is required' }, { status: 400 });
     }
 
+    const isValid = messages.every(
+      (m) =>
+        (m.role === 'user' || m.role === 'assistant') &&
+        typeof m.content === 'string' &&
+        m.content.trim().length > 0
+    );
+    if (!isValid) {
+      return Response.json(
+        { error: 'Each message must have role "user" or "assistant" and non-empty string content' },
+        { status: 400 }
+      );
+    }
+
     const response = await client.messages.create({
       model: 'claude-haiku-4-5-20251001',
       max_tokens: 1024,
@@ -82,7 +95,11 @@ export async function POST(request: Request) {
       messages,
     });
 
-    const reply = response.content[0].type === 'text' ? response.content[0].text : '';
+    if (response.content[0].type !== 'text') {
+      console.error('[/api/chat] Unexpected content block type:', response.content[0].type);
+      return Response.json({ error: 'Failed to get response from Sigma' }, { status: 500 });
+    }
+    const reply = response.content[0].text;
 
     return Response.json({ reply });
   } catch (error) {
