@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, KeyboardEvent } from 'react';
 
 type Message = {
+  id: string;
   role: 'user' | 'assistant' | 'error';
   content: string;
 };
@@ -59,13 +60,15 @@ export default function ChatWidget() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   // Rehydrate history from sessionStorage on mount
   useEffect(() => {
     try {
       const stored = sessionStorage.getItem(STORAGE_KEY);
       if (stored) {
-        setMessages(JSON.parse(stored));
+        const parsed: Message[] = JSON.parse(stored);
+        setMessages(parsed.map((m) => ({ ...m, id: m.id ?? crypto.randomUUID() })));
       }
     } catch {
       // sessionStorage unavailable — proceed with empty history
@@ -88,11 +91,18 @@ export default function ChatWidget() {
     }
   }, [messages, isOpen]);
 
+  // Focus input when panel opens
+  useEffect(() => {
+    if (isOpen) {
+      inputRef.current?.focus();
+    }
+  }, [isOpen]);
+
   async function sendMessage() {
     const trimmed = input.trim();
     if (!trimmed || isLoading) return;
 
-    const userMessage: Message = { role: 'user', content: trimmed };
+    const userMessage: Message = { id: crypto.randomUUID(), role: 'user', content: trimmed };
     const updatedMessages = [...messages, userMessage];
 
     setMessages(updatedMessages);
@@ -116,18 +126,20 @@ export default function ChatWidget() {
         setMessages((prev) => [
           ...prev,
           {
+            id: crypto.randomUUID(),
             role: 'error',
             content:
               "Sorry, I'm having trouble right now — try again or contact us at bap@swinburne.edu.au",
           },
         ]);
       } else {
-        setMessages((prev) => [...prev, { role: 'assistant', content: data.reply }]);
+        setMessages((prev) => [...prev, { id: crypto.randomUUID(), role: 'assistant', content: data.reply }]);
       }
     } catch {
       setMessages((prev) => [
         ...prev,
         {
+          id: crypto.randomUUID(),
           role: 'error',
           content:
             "Sorry, I'm having trouble right now — try again or contact us at bap@swinburne.edu.au",
@@ -143,6 +155,9 @@ export default function ChatWidget() {
       e.preventDefault();
       sendMessage();
     }
+    if (e.key === 'Escape') {
+      setIsOpen(false);
+    }
   }
 
   return (
@@ -150,6 +165,9 @@ export default function ChatWidget() {
       {/* Chat panel */}
       {isOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Sigma — BAP Assistant"
           className="fixed bottom-24 right-6 w-[380px] max-h-[500px] flex flex-col rounded-2xl shadow-2xl overflow-hidden z-50 border border-gray-200"
           style={{ fontFamily: 'var(--font-geist-sans, sans-serif)' }}
         >
@@ -172,17 +190,21 @@ export default function ChatWidget() {
           </div>
 
           {/* Message list */}
-          <div className="flex-1 overflow-y-auto px-4 py-4 bg-white space-y-3 min-h-0">
+          <div
+            aria-live="polite"
+            aria-label="Chat messages"
+            className="flex-1 overflow-y-auto px-4 py-4 bg-white space-y-3 min-h-0"
+          >
             {messages.length === 0 && (
               <p className="text-center text-gray-400 text-sm mt-8">
                 Hi! I&apos;m Sigma, your BAP assistant. Ask me anything about Beta Alpha Psi, membership, events, or accounting and finance.
               </p>
             )}
 
-            {messages.map((msg, i) => {
+            {messages.map((msg) => {
               if (msg.role === 'user') {
                 return (
-                  <div key={i} className="flex justify-end">
+                  <div key={msg.id} className="flex justify-end">
                     <div className="bg-primary text-white text-sm px-4 py-2 rounded-2xl rounded-br-sm max-w-[80%] leading-relaxed">
                       {msg.content}
                     </div>
@@ -191,7 +213,7 @@ export default function ChatWidget() {
               }
               if (msg.role === 'error') {
                 return (
-                  <div key={i} className="flex justify-start">
+                  <div key={msg.id} className="flex justify-start">
                     <div className="bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-2 rounded-2xl rounded-bl-sm max-w-[80%] leading-relaxed">
                       {msg.content}
                     </div>
@@ -199,7 +221,7 @@ export default function ChatWidget() {
                 );
               }
               return (
-                <div key={i} className="flex justify-start">
+                <div key={msg.id} className="flex justify-start">
                   <div className="bg-gray-100 text-gray-800 text-sm px-4 py-2 rounded-2xl rounded-bl-sm max-w-[80%] leading-relaxed whitespace-pre-wrap">
                     {msg.content}
                   </div>
@@ -219,6 +241,7 @@ export default function ChatWidget() {
           {/* Input bar */}
           <div className="flex items-center gap-2 px-3 py-3 bg-white border-t border-gray-100">
             <input
+              ref={inputRef}
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
