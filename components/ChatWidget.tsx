@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, KeyboardEvent } from 'react';
+import Image from 'next/image';
 
 type Message = {
   id: string;
@@ -9,40 +10,6 @@ type Message = {
 };
 
 const STORAGE_KEY = 'sigma-chat-history';
-
-// Sigma SVG avatar — friendly robot face with glasses and headset
-function SigmaAvatar({ size = 32 }: { size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 64 64"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      {/* Head */}
-      <rect x="14" y="16" width="36" height="30" rx="10" fill="#DBEAFE" />
-      {/* Left eye with glasses */}
-      <rect x="18" y="24" width="11" height="9" rx="3" fill="white" stroke="#3B82F6" strokeWidth="2" />
-      <circle cx="23" cy="28" r="3" fill="#1E3A5F" />
-      {/* Right eye with glasses */}
-      <rect x="35" y="24" width="11" height="9" rx="3" fill="white" stroke="#3B82F6" strokeWidth="2" />
-      <circle cx="40" cy="28" r="3" fill="#1E3A5F" />
-      {/* Glasses bridge */}
-      <line x1="29" y1="28" x2="35" y2="28" stroke="#3B82F6" strokeWidth="2" />
-      {/* Smile */}
-      <path d="M24 38 Q32 44 40 38" stroke="#1E3A5F" strokeWidth="2" strokeLinecap="round" fill="none" />
-      {/* Headset left */}
-      <path d="M14 28 Q10 28 10 34 Q10 40 14 40" stroke="#3B82F6" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-      {/* Headset right */}
-      <path d="M50 28 Q54 28 54 34 Q54 40 50 40" stroke="#3B82F6" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-      {/* Antenna */}
-      <line x1="32" y1="16" x2="32" y2="10" stroke="#3B82F6" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="32" cy="8" r="3" fill="#3B82F6" />
-    </svg>
-  );
-}
 
 function TypingIndicator() {
   return (
@@ -59,8 +26,16 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [showBubble, setShowBubble] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Show speech bubble after 1.5s, hide after 5s
+  useEffect(() => {
+    const showTimer = setTimeout(() => setShowBubble(true), 1500);
+    const hideTimer = setTimeout(() => setShowBubble(false), 6500);
+    return () => { clearTimeout(showTimer); clearTimeout(hideTimer); };
+  }, []);
 
   // Rehydrate history from sessionStorage on mount
   useEffect(() => {
@@ -97,6 +72,11 @@ export default function ChatWidget() {
       inputRef.current?.focus();
     }
   }, [isOpen]);
+
+  function handleOpen() {
+    setIsOpen((prev) => !prev);
+    setShowBubble(false);
+  }
 
   async function sendMessage() {
     const trimmed = input.trim();
@@ -168,13 +148,13 @@ export default function ChatWidget() {
           role="dialog"
           aria-modal="true"
           aria-label="Sigma — BAP Assistant"
-          className="fixed bottom-24 right-6 w-[380px] max-h-[500px] flex flex-col rounded-2xl shadow-2xl overflow-hidden z-50 border border-gray-200"
+          className="fixed bottom-32 right-6 w-[380px] max-h-[500px] flex flex-col rounded-2xl shadow-2xl overflow-hidden z-50 border border-gray-200"
           style={{ fontFamily: 'var(--font-geist-sans, sans-serif)' }}
         >
           {/* Header */}
           <div className="flex items-center gap-3 px-4 py-3 bg-[#1e2d4d]">
             <div className="flex-shrink-0">
-              <SigmaAvatar size={36} />
+              <Image src="/sigma-bot-transparent.png" alt="Sigma" width={36} height={36} className="w-9 h-9 object-contain" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-white font-semibold text-sm leading-tight">Sigma</p>
@@ -256,7 +236,6 @@ export default function ChatWidget() {
               aria-label="Send message"
               className="flex-shrink-0 w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              {/* Paper plane icon */}
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 translate-x-px -translate-y-px">
                 <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" />
               </svg>
@@ -265,20 +244,79 @@ export default function ChatWidget() {
         </div>
       )}
 
-      {/* Floating bubble button */}
-      <button
-        onClick={() => setIsOpen((prev) => !prev)}
-        aria-label={isOpen ? 'Close Sigma chat' : 'Open Sigma chat'}
-        className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-[#1e2d4d] shadow-lg flex items-center justify-center hover:scale-110 transition-transform z-50"
-      >
-        {isOpen ? (
-          <svg viewBox="0 0 24 24" fill="white" className="w-6 h-6">
-            <path fillRule="evenodd" d="M5.47 5.47a.75.75 0 011.06 0L12 10.94l5.47-5.47a.75.75 0 111.06 1.06L13.06 12l5.47 5.47a.75.75 0 11-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 01-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 010-1.06z" clipRule="evenodd" />
-          </svg>
-        ) : (
-          <SigmaAvatar size={36} />
+      {/* Floating robot + speech bubble */}
+      <div className="fixed bottom-4 right-4 z-50 flex items-end gap-2">
+
+        {/* Speech bubble */}
+        {showBubble && !isOpen && (
+          <div className="mb-6 relative" style={{ animation: 'fadeSlideIn 0.4s ease-out' }}>
+            <div className="bg-white border-2 border-primary rounded-2xl px-4 py-3 shadow-lg max-w-[180px]">
+              <p className="text-primary font-bold text-sm leading-snug">Hi, I am Sigma, How can I help you?</p>
+            </div>
+            <div className="absolute right-[-10px] bottom-4 w-0 h-0"
+              style={{ borderTop: '6px solid transparent', borderBottom: '6px solid transparent', borderLeft: '10px solid #8B1A2B' }}
+            />
+            <div className="absolute right-[-7px] bottom-[17px] w-0 h-0"
+              style={{ borderTop: '5px solid transparent', borderBottom: '5px solid transparent', borderLeft: '9px solid white' }}
+            />
+          </div>
         )}
-      </button>
+
+
+        {/* Robot button */}
+        <button
+          onClick={handleOpen}
+          aria-label={isOpen ? 'Close Sigma chat' : 'Open Sigma chat'}
+          className="w-24 h-24 flex items-center justify-center drop-shadow-xl group"
+          style={{ animation: 'popUp 1.2s ease-out both' }}
+        >
+          {isOpen ? (
+            <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center shadow-lg">
+              <svg viewBox="0 0 24 24" fill="white" className="w-6 h-6">
+                <path fillRule="evenodd" d="M5.47 5.47a.75.75 0 011.06 0L12 10.94l5.47-5.47a.75.75 0 111.06 1.06L13.06 12l5.47 5.47a.75.75 0 11-1.06 1.06L12 13.06l-5.47 5.47a.75.75 0 01-1.06-1.06L10.94 12 5.47 6.53a.75.75 0 010-1.06z" clipRule="evenodd" />
+              </svg>
+            </div>
+          ) : (
+            <Image
+              src="/sigma-bot-transparent.png"
+              alt="Sigma chatbot"
+              width={96}
+              height={96}
+              className="w-full h-full object-contain group-hover:[animation:wave_1.2s_ease-in-out_infinite,blink_1.5s_step-end_infinite]"
+              style={{ transformOrigin: 'bottom center' }}
+            />
+          )}
+        </button>
+      </div>
+
+      <style>{`
+        @keyframes popUp {
+          0%   { transform: translateY(120px); opacity: 0; }
+          60%  { transform: translateY(-10px); opacity: 1; }
+          80%  { transform: translateY(5px); opacity: 1; }
+          100% { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeSlideIn {
+          0% { transform: translateX(10px); opacity: 0; }
+          100% { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes wave {
+          0%   { transform: rotate(0deg); }
+          10%  { transform: rotate(14deg); }
+          20%  { transform: rotate(-8deg); }
+          30%  { transform: rotate(14deg); }
+          40%  { transform: rotate(-4deg); }
+          50%  { transform: rotate(10deg); }
+          60%  { transform: rotate(0deg); }
+          100% { transform: rotate(0deg); }
+        }
+        @keyframes blink {
+          0%, 88%, 100% { opacity: 1; }
+          92%            { opacity: 0; }
+          96%            { opacity: 1; }
+          98%            { opacity: 0; }
+        }
+      `}</style>
     </>
   );
 }

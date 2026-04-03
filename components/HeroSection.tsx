@@ -2,29 +2,35 @@ import Link from 'next/link';
 
 export default function HeroSection() {
   return (
-    <section
-      className="flex items-center justify-center bg-primary min-h-[70vh]"
-    >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-white">
-        <h1 className="text-5xl sm:text-6xl font-bold tracking-tight mb-3">
-          Beta Alpha Psi
-        </h1>
-        <p className="text-xl sm:text-2xl font-medium text-white/90 mb-6">
-          Swinburne University Chapter
-        </p>
-        <p className="text-lg sm:text-xl text-white/80 max-w-2xl mx-auto mb-10">
-          Connecting accounting and finance students with industry excellence
-        </p>
+    <section className="relative flex items-center justify-center min-h-[70vh] overflow-hidden">
+      {/* Background video */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+      >
+        <source src="/hero-video.mov" type="video/quicktime" />
+        <source src="/hero-video.mov" type="video/mp4" />
+      </video>
+
+      {/* Light overlay */}
+      <div className="absolute inset-0 bg-white/30" />
+
+
+      {/* Content */}
+      <div className="absolute bottom-10 left-0 right-0 flex flex-col items-center gap-5 px-4">
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             href="/contact"
-            className="inline-block bg-white text-primary font-semibold px-8 py-3 rounded-md hover:bg-white/90 transition-colors"
+            className="inline-block bg-white/30 backdrop-blur-sm border border-white/60 text-white font-semibold px-8 py-3 rounded-md transition-all duration-300 hover:bg-white hover:text-primary hover:border-white hover:shadow-lg"
           >
             Join Us
           </Link>
           <Link
             href="/about"
-            className="inline-block border-2 border-white text-white font-semibold px-8 py-3 rounded-md hover:bg-white/10 transition-colors"
+            className="inline-block bg-transparent backdrop-blur-sm border border-white/60 text-white font-semibold px-8 py-3 rounded-md transition-all duration-300 hover:bg-white hover:text-primary hover:border-white hover:shadow-lg"
           >
             Learn More
           </Link>
