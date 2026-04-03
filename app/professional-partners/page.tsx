@@ -6,7 +6,7 @@ export default function ProfessionalPartnersPage() {
     <>
       {/* 1. Hero Section */}
       <section className="flex items-center justify-center bg-primary min-h-[50vh]">
-        <div className="max-w-4xl mx-auto px-6 py-16 text-center text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white">
           <h1 className="text-5xl sm:text-6xl font-bold tracking-tight mb-3">
             Professional Partners
           </h1>
@@ -17,8 +17,8 @@ export default function ProfessionalPartnersPage() {
       </section>
 
       {/* 2. Intro Section */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="py-16 bg-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-lg leading-relaxed text-gray-600">
             Our professional partners are leading accounting, advisory, and financial services
             firms who work with Beta Alpha Psi Swinburne to connect students with real career
@@ -29,8 +29,8 @@ export default function ProfessionalPartnersPage() {
       </section>
 
       {/* 3. Partners Listing Section */}
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-4xl mx-auto">
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-foreground mb-12 text-center">
             Our Professional Partners
           </h2>
@@ -41,7 +41,7 @@ export default function ProfessionalPartnersPage() {
                 className="flex flex-col sm:flex-row gap-6 items-start bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow"
               >
                 {/* Partner Name Box - Left Side */}
-                <div className="flex-shrink-0 min-w-[200px]">
+                <div className="flex-shrink-0 w-full sm:w-[200px]">
                   <div className="bg-gray-50 border border-gray-200 rounded-lg h-[100px] flex items-center justify-center">
                     <h3 className="text-center text-xl font-bold text-gray-800 px-4">
                       {partner.name}
@@ -62,8 +62,8 @@ export default function ProfessionalPartnersPage() {
       </section>
 
       {/* 4. Call to Action */}
-      <section className="py-16 px-6 bg-primary">
-        <div className="max-w-2xl mx-auto text-center text-white">
+      <section className="py-16 bg-primary">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
           <h2 className="text-4xl font-bold mb-4">
             Interested in becoming a partner?
           </h2>

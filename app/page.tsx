@@ -11,8 +11,8 @@ export default function Home() {
       <HeroSection />
 
       {/* 2. Intro blurb */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="py-16 bg-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-foreground mb-5">
             What is Beta Alpha Psi?
           </h2>
@@ -28,9 +28,9 @@ export default function Home() {
       </section>
 
       {/* 3. Upcoming events preview */}
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-8">
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-8">
             <h2 className="text-3xl font-bold text-foreground">Upcoming Events</h2>
             <Link
               href="/events"
@@ -91,8 +91,8 @@ export default function Home() {
       </section>
 
       {/* 4. Stats strip */}
-      <section className="bg-primary py-14 px-6">
-        <div className="max-w-4xl mx-auto">
+      <section className="bg-primary py-14">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <dl className="grid grid-cols-1 sm:grid-cols-3 gap-10 text-center text-white">
             <div>
               <dt className="text-base font-medium text-white/80 uppercase tracking-wide mb-2">

@@ -7,7 +7,7 @@ export default function FAQPage() {
     <>
       {/* Hero Section */}
       <section className="flex items-center justify-center bg-primary min-h-[50vh]">
-        <div className="max-w-4xl mx-auto px-6 py-16 text-center text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white">
           <h1 className="text-5xl sm:text-6xl font-bold tracking-tight mb-3">
             Frequently Asked Questions
           </h1>
@@ -18,15 +18,15 @@ export default function FAQPage() {
       </section>
 
       {/* FAQ Accordion Section */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-3xl mx-auto">
+      <section className="py-16 bg-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <FAQAccordion items={faqItems} />
         </div>
       </section>
 
       {/* Still have questions? */}
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-2xl mx-auto text-center">
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-foreground mb-4">
             Still have questions?
           </h2>

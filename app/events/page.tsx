@@ -9,7 +9,7 @@ export default function EventsPage() {
     <>
       {/* Hero */}
       <section className="flex items-center justify-center bg-primary min-h-[50vh]">
-        <div className="max-w-4xl mx-auto px-6 py-16 text-center text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white">
           <h1 className="text-5xl sm:text-6xl font-bold tracking-tight mb-3">
             Events
           </h1>
@@ -20,8 +20,8 @@ export default function EventsPage() {
       </section>
 
       {/* Upcoming Events */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-foreground mb-8">Upcoming Events</h2>
           {upcomingEvents.length === 0 ? (
             <p className="text-gray-500 text-lg">No upcoming events at this time. Check back soon!</p>
@@ -45,8 +45,8 @@ export default function EventsPage() {
       </section>
 
       {/* Past Events */}
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-foreground mb-8">Past Events</h2>
           {pastEvents.length === 0 ? (
             <p className="text-gray-500 text-lg">No past events to show.</p>

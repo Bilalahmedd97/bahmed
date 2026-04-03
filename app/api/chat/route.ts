@@ -1,6 +1,6 @@
-import Anthropic from '@anthropic-ai/sdk';
+import { GoogleGenerativeAI } from '@google/generative-ai';
 
-const client = new Anthropic();
+const client = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
 
 const SYSTEM_PROMPT = `You are Sigma, the friendly AI assistant for Beta Alpha Psi (Xi Sigma chapter) at Swinburne University of Technology, Melbourne. You help visitors learn about the organisation, understand membership eligibility and the application process, find out about upcoming events, and get in touch with the right people. You can also answer general accounting, finance, and university-related questions. If someone asks something completely outside these areas, politely redirect them to the contact page. Always be warm, professional, and concise.
 
@@ -88,18 +88,24 @@ export async function POST(request: Request) {
       );
     }
 
-    const response = await client.messages.create({
-      model: 'claude-haiku-4-5-20251001',
-      max_tokens: 1024,
-      system: SYSTEM_PROMPT,
-      messages,
+    const model = client.getGenerativeModel({
+      model: 'gemini-2.0-flash',
+      systemInstruction: SYSTEM_PROMPT,
     });
 
-    if (response.content[0].type !== 'text') {
-      console.error('[/api/chat] Unexpected content block type:', response.content[0].type);
+    const history = messages.slice(0, -1).map((m) => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.content }],
+    }));
+
+    const chat = model.startChat({ history });
+    const lastMessage = messages[messages.length - 1].content;
+    const result = await chat.sendMessage(lastMessage);
+    const reply = result.response.text();
+
+    if (!reply) {
       return Response.json({ error: 'Failed to get response from Sigma' }, { status: 500 });
     }
-    const reply = response.content[0].text;
 
     return Response.json({ reply });
   } catch (error) {

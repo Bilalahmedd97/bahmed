@@ -7,7 +7,7 @@ export default function PartnershipsPage() {
     <>
       {/* 1. Hero Section */}
       <section className="flex items-center justify-center bg-primary min-h-[50vh]">
-        <div className="max-w-4xl mx-auto px-6 py-16 text-center text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white">
           <h1 className="text-5xl sm:text-6xl font-bold tracking-tight mb-3">
             Partnerships
           </h1>
@@ -18,8 +18,8 @@ export default function PartnershipsPage() {
       </section>
 
       {/* 2. Overview Section */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="py-16 bg-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-foreground mb-6">
             Why Partner with Beta Alpha Psi?
           </h2>
@@ -103,8 +103,8 @@ export default function PartnershipsPage() {
       </section>
 
       {/* 3. Partners Grid */}
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-6xl mx-auto">
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-foreground mb-12 text-center">
             Our Partners
           </h2>
@@ -122,8 +122,8 @@ export default function PartnershipsPage() {
       </section>
 
       {/* 4. Call to Action */}
-      <section className="py-16 px-6 bg-primary">
-        <div className="max-w-2xl mx-auto text-center text-white">
+      <section className="py-16 bg-primary">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
           <h2 className="text-4xl font-bold mb-4">Interested in partnering with us?</h2>
           <p className="text-lg text-white/90 mb-8">
             Get in touch to discuss partnership opportunities and how we can work together.

@@ -35,7 +35,7 @@ export default function Navbar() {
                 <Link
                   href={href}
                   className={[
-                    'px-3 py-1.5 text-sm font-medium rounded-sm transition-colors',
+                    'px-3 py-1.5 text-sm font-medium rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                     isActive(href)
                       ? 'text-primary border-b-2 border-primary'
                       : 'text-gray-700 hover:text-primary hover:bg-gray-50',
@@ -112,7 +112,7 @@ export default function Navbar() {
           <button
             type="button"
             aria-label="Close menu"
-            className="p-1.5 rounded-md text-gray-600 hover:text-primary hover:bg-gray-100"
+            className="p-1.5 rounded-md text-gray-600 hover:text-primary hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             onClick={() => setMenuOpen(false)}
           >
             <svg
@@ -137,7 +137,7 @@ export default function Navbar() {
                   href={href}
                   onClick={() => setMenuOpen(false)}
                   className={[
-                    'flex items-center px-5 py-3 text-base font-medium transition-colors',
+                    'flex items-center px-5 py-3 text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary',
                     isActive(href)
                       ? 'text-primary bg-red-50 border-l-4 border-primary'
                       : 'text-gray-700 hover:text-primary hover:bg-gray-50 border-l-4 border-transparent',

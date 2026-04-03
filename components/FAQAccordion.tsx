@@ -31,7 +31,7 @@ export default function FAQAccordion({ items }: FAQAccordionProps) {
               onClick={() => toggle(item.id)}
               aria-expanded={isOpen}
               aria-controls={answerId}
-              className={`w-full flex items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-gray-50 ${
+              className={`w-full flex items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${
                 isOpen ? 'border-l-4 border-primary' : 'border-l-4 border-transparent'
               }`}
             >

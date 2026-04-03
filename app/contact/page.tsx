@@ -10,7 +10,7 @@ export default function ContactPage() {
     <>
       {/* Hero */}
       <section className="flex items-center justify-center bg-primary min-h-[40vh]">
-        <div className="max-w-4xl mx-auto px-6 py-16 text-center text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white">
           <h1 className="text-5xl sm:text-6xl font-bold tracking-tight mb-3">
             Contact Us
           </h1>
@@ -21,8 +21,8 @@ export default function ContactPage() {
       </section>
 
       {/* Content */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-5xl mx-auto">
+      <section className="py-16 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
 
             {/* Left column — contact info */}
